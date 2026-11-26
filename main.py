@@ -123,3 +123,21 @@ Respond clearly with:
         raise HTTPException(
             status_code=503, detail=f"Error conectando con Ollama: {str(e)}"
         )
+
+@app.get("/diagnoses/{diagnosis_id}")
+def get_diagnosis(diagnosis_id: int):
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        row = conn.execute(
+            """
+            SELECT id, system_type, issue_description, model_used, diagnosis, created_at
+            FROM diagnoses
+            WHERE id = ?
+            """,
+            (diagnosis_id,),
+        ).fetchone()
+
+    if row is None:
+        raise HTTPException(status_code=404, detail="Diagnosis not found")
+
+    return dict(row)    
