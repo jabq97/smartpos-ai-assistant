@@ -1,0 +1,17 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Local SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS & editor files
+.DS_Store
+.vscode/
