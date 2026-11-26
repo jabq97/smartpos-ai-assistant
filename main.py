@@ -7,7 +7,7 @@ import requests
 app = FastAPI(
     title="SmartPOS AI Troubleshooter",
     description="API local de diagnóstico técnico y automatización POS impulsada por Ollama",
-    version="1.1.0",
+    version="1.2.0",
 )
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
@@ -141,3 +141,4 @@ def get_diagnosis(diagnosis_id: int):
         raise HTTPException(status_code=404, detail="Diagnosis not found")
 
     return dict(row)    
+
